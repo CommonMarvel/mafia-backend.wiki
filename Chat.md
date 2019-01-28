@@ -1,3 +1,13 @@
+## Init
+```javascript
+var socket = io.connect('http://localhost:9092');
+```
+
+## Bind
+```javascript
+socket.emit('Bind', JSON.stringify({"account": "Vincent"}));
+```
+
 ## Broadcast Chat
 ```javascript
 socket.on('Broadcast', function (msg) {
