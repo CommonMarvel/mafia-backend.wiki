@@ -1,1 +1,4 @@
-Welcome to the mafia-backend wiki!
+# Language & Frameworks
+* Kotlin
+* Spring
+* Socket.IO
