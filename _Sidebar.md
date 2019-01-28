@@ -1,2 +1,3 @@
 * [Home](https://github.com/CommonMarvel/mafia-backend/wiki)
-* [Protocol](https://github.com/CommonMarvel/mafia-backend/wiki/Protocol)
+* [Flow 0.0.1](https://github.com/CommonMarvel/mafia-backend/wiki/Flow)
+* [Chat](https://github.com/CommonMarvel/mafia-backend/wiki/Chat)
