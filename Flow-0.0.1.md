@@ -1,1 +1,1 @@
-![text](url)
+![](https://github.com/CommonMarvel/mafia-backend/blob/master/doc/flow-with-no-special-job.png)
