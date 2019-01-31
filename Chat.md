@@ -1,3 +1,41 @@
+```kotlin
+class BroadcastMsg {
+     title: String,
+     content: String,
+}
+class ChatMsg {
+     from: String,
+     to: String,
+     content: String,
+}
+class ProtocolMsg {
+     from: String,
+     to: String,
+     content: String,
+}
+class RoomIdName {
+     id: String,
+     name: String,
+}
+class MemberInfo {
+     account: String,
+     character: String,
+     status: String,
+}
+class Protocol {
+     roomId: String,
+     name: String,
+     type: String,
+     rooms: List<RoomIdName>,
+     membersInfo: List<MemberInfo>,
+     killWho: String,
+     beatWho: String,
+     from: String,
+     msg: String,
+     isPublic: Boolean
+}
+```
+
 ## Init
 ```javascript
 var socket = io.connect('http://localhost:9092');
@@ -16,7 +54,7 @@ socket.emit('Broadcast', JSON.stringify({"title": "test", "content": "test 123 b
 ```
 * listen
 ```javascript
-socket.on('Broadcast', function (msg) {
+socket.on('Broadcast', function (msg: BroadcastMsg) {
     ...
 });
 ```
@@ -28,7 +66,7 @@ socket.emit('Chat', JSON.stringify({"to": "Vincent", "content": "test 123 to Vin
 ```
 * listen
 ```javascript
-socket.on('Chat', function (msg) {
+socket.on('Chat', function (msg: ChatMsg) {
     ...
 });
 ```
@@ -40,7 +78,7 @@ socket.emit('Game', JSON.stringify({"roomId": roomId, "name": "RoomChat", "conte
 ```
 * listen
 ```javascript
-socket.on('Room', function (msg) {
+socket.on('Room', function (msg: ProtocolMsg)) {
     ...
 });
 ```
@@ -52,7 +90,7 @@ socket.emit('Game', JSON.stringify({"roomId": roomId, "name": "WooChat", "conten
 ```
 * listen
 ```javascript
-socket.on('Woo', function (msg) {
+socket.on('Woo', function (msg: ProtocolMsg) {
     ...
 });
 ```
