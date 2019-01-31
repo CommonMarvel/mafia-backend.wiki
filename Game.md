@@ -1,13 +1,4 @@
 ```kotlin
-class BroadcastMsg {
-     title: String,
-     content: String,
-}
-class ChatMsg {
-     from: String,
-     to: String,
-     content: String,
-}
 class RoomIdName {
      id: String,
      name: String,
@@ -31,7 +22,7 @@ class Protocol {
 }
 ```
 
-## Create
+## RequestStartGame
 * send
 ```javascript
 socket.emit('Game', JSON.stringify({"type": "CreateRoom", "name": "Room 123", "isPublic": true}), function (acknowledgement) { ... });
@@ -43,10 +34,10 @@ socket.on('Game', function (msg: ProtocolMsg) {
 });
 ```
 
-## List
+## RequestSwitchDay
 * send
 ```javascript
-socket.emit('Game', JSON.stringify({"type": "ListRooms"}), function (acknowledgement) { ... });
+socket.emit('Game', JSON.stringify({"roomId":"RFCVG-FGBJM-VGHBJM-SRTGBI", "type": "RequestSwitchDay"}), function (acknowledgement) { ... });
 ```
 * listen
 ```javascript
@@ -55,10 +46,10 @@ socket.on('Game', function (msg: ProtocolMsg) {
 });
 ```
 
-## Join
+## RequestSwitchNight
 * send
 ```javascript
-socket.emit('Game', JSON.stringify({"roomId":"RFCVG-FGBJM-VGHBJM-SRTGBI", "type": "Join"}), function (acknowledgement) { ... });
+socket.emit('Game', JSON.stringify({"roomId":"RFCVG-FGBJM-VGHBJM-SRTGBI", "type": "RequestSwitchNight"}), function (acknowledgement) { ... });
 ```
 * listen
 ```javascript
@@ -67,10 +58,22 @@ socket.on('Game', function (msg: ProtocolMsg) {
 });
 ```
 
-## Leave
+## RequestKill
 * send
 ```javascript
-socket.emit('Game', JSON.stringify({"roomId":"RFCVG-FGBJM-VGHBJM-SRTGBI", "type": "LeaveRoom"}), function (acknowledgement) { ... });
+socket.emit('Game', JSON.stringify({"roomId":"RFCVG-FGBJM-VGHBJM-SRTGBI", "type": "RequestKill", "killWho": "Vincent"}), function (acknowledgement) { ... });
+```
+* listen
+```javascript
+socket.on('Game', function (msg: ProtocolMsg) {
+    ...
+});
+```
+
+## RequestBeat
+* send
+```javascript
+socket.emit('Game', JSON.stringify({"roomId":"RFCVG-FGBJM-VGHBJM-SRTGBI", "type": "RequestBeat", "beatWho": "Vincent"}), function (acknowledgement) { ... });
 ```
 * listen
 ```javascript
