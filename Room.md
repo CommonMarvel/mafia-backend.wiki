@@ -8,11 +8,6 @@ class ChatMsg {
      to: String,
      content: String,
 }
-class ProtocolMsg {
-     from: String,
-     to: String,
-     content: String,
-}
 class RoomIdName {
      id: String,
      name: String,
